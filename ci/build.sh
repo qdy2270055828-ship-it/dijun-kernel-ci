@@ -212,7 +212,7 @@ disable_cfg() {
     fi
 }
 
-for k in KSU KSU_SUSFS MODULE_SCMVERSION RUST ASHMEM KALLSYMS_ALL; do
+for k in KSU KSU_SUSFS NOMOUNT MODULE_SCMVERSION RUST ASHMEM KALLSYMS_ALL; do
     enable_cfg "$k" "$SRC/.config"
 done
 
@@ -284,7 +284,7 @@ if [ -e "$SRC/include/config/auto.conf" ]; then
     sed -i "s|^CONFIG_LOCALVERSION_AUTO=.*|CONFIG_LOCALVERSION_AUTO=y|" \
         "$SRC/include/config/auto.conf"
     drop_kleaf_file_dep "$SRC/include/config/auto.conf"
-    for k in KSU KSU_SUSFS MODULE_SCMVERSION RUST ASHMEM $PARITY_CFG; do
+    for k in KSU KSU_SUSFS NOMOUNT MODULE_SCMVERSION RUST ASHMEM $PARITY_CFG; do
         enable_cfg "$k" "$SRC/include/config/auto.conf"
     done
     enable_cfg_m ANDROID_BINDER_IPC_RUST "$SRC/include/config/auto.conf"
