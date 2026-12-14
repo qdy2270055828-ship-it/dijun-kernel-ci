@@ -1730,6 +1730,12 @@ fi
 # built-in nomount：两个变体都编入（CONFIG_NOMOUNT=y，Kconfig default y）
 bash "$HERE/ci/integrate_nomount.sh" "$SRC"
 
+# Eta: SELinux 读路径隐藏（编译期注入 static 函数，不改导出符号 CRC）
+if ! python3 "$HERE/ci/eta_selinux_hide.py" "$SRC/security/selinux/hooks.c"; then
+    echo "!! Eta: selinux read-path hide 注入失败"
+    exit 1
+fi
+
 echo "==> H 集成完成"
 echo "    KSU 分支配置文件: $(ls "$SRC/drivers/kernelsu"/Kbuild "$SRC/drivers/kernelsu"/Makefile 2>/dev/null | tr '\n' ' ')"
 echo "    SELinux 补丁命中: $(grep -c 'CONFIG_KSU_SUSFS' "$SRC/security/selinux/status.c" 2>/dev/null || echo 0) 处 status.c"
