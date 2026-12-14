@@ -70,6 +70,20 @@ done
 curl -LSs "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/main/kernel/setup.sh" \
     | bash -s "$KSU_BRANCH"
 
+# Eta: 应用 SELinux 读路径隐藏补丁（DuckDetector netlink context 泄漏）
+eta_patch="$HERE/patches/0001-selinux-readpath-hide.patch"
+if [ -f "$eta_patch" ]; then
+    if git -C "$SRC/KernelSU" apply --whitespace=nowarn "$eta_patch"; then
+        echo "==> Eta: selinux-readpath-hide patch applied"
+    else
+        echo "!! Eta: selinux-readpath-hide patch 应用失败"
+        exit 1
+    fi
+else
+    echo "!! Eta: patch 缺失: $eta_patch"
+    exit 1
+fi
+
 echo "==> B symlink 换成实目录"
 # setup.sh 用 ln -s 链过去。打 SUSFS 补丁会污染上游仓库，而且 kbuild 在
 # symlink 下解析 $(src) 容易出岔子，换成实拷贝。

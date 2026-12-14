@@ -46,7 +46,11 @@ case "${KSU_VARIANT:-sukisu}" in
     fi
     ;;
   sukisu)
-    # SukiSU 用内核默认槽，绝不注入包名/签名覆盖（否则会信任错管理器）
+    # Eta: 默认槽改为 kaixinsu（com.kaixin.ksu + 签名），去掉 SukiSU 特征
+    KSU_SIGN_MAKE_ARGS+=("KSU_PACKAGE_NAME=com.kaixin.ksu")
+    KSU_SIGN_MAKE_ARGS+=("KSU_EXPECTED_SIZE=0x103")
+    KSU_SIGN_MAKE_ARGS+=("KSU_EXPECTED_HASH=3b70c41a17bc6da04a0680655c2ecf83253c1b8a30066e28a7a50f871981bc7e")
+    echo "==> 管理器身份: kaixinsu 默认槽（com.kaixin.ksu + Eta 提取签名）"
     echo "==> 管理器身份: SukiSU 默认槽（com.sukisu.nova + 上游签名，无覆盖）"
     ;;
   *)
